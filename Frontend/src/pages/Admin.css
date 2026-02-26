@@ -1,0 +1,183 @@
+/* Admin Panel Styles */
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.admin-header-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.date-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.date-nav-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.section-title {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+/* 14-day Chart */
+.perday-grid {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  height: 160px;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  padding-top: 1rem;
+}
+
+.perday-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 45px;
+  flex: 1;
+  transition: var(--transition);
+  padding: 0.5rem 0.25rem;
+}
+
+.perday-col.selected-col {
+  background: rgba(79, 142, 247, 0.08);
+  border-radius: 12px;
+  outline: 1px solid rgba(79, 142, 247, 0.3);
+}
+
+.perday-col:hover:not(.selected-col) {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+}
+
+.perday-bar-wrap {
+  flex: 1;
+  width: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 100px;
+  position: relative;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+}
+
+.perday-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  border-radius: 100px;
+  transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.perday-pct {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 0.25rem;
+}
+
+.perday-date {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.perday-num {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.today-col .perday-num {
+  color: var(--accent-orange);
+  font-weight: 800;
+}
+
+/* Squad Table */
+.squad-table {
+  display: flex;
+  flex-direction: column;
+}
+
+.squad-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.5fr 1.5fr;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.squad-row-header {
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.squad-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Admin Bookings Table */
+.admin-bookings-table {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1rem;
+}
+
+.admin-row {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr 1fr 1fr 1fr;
+  padding: 0.85rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+
+.admin-row:not(.admin-row-header):hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.admin-row-header {
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  padding-bottom: 0.5rem;
+}
+
+.admin-summary {
+  padding: 1.5rem 0.5rem;
+  text-align: right;
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 1024px) {
+
+  .admin-row,
+  .squad-row {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.5rem;
+  }
+}
